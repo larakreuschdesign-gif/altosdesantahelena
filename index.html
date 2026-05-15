@@ -3,149 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria - Lançamento Altos de Santa Helena</title>
+    <title>Entrega 1ª Fase e Parque Santa Helena — Altos de Santa Helena</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --color-bg: #f9f8f6;
+            --color-white: #ffffff;
+            --color-dark: #1a1814;
+            --color-mid: #4a4540;
+            --color-light: #9c9590;
+            --color-accent: #c9a84c;
+            --color-accent-light: #e8d5a0;
+            --color-border: #e8e4de;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: #ffffff;
-            color: #090803;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
             line-height: 1.6;
         }
 
-        header {
-            background: linear-gradient(135deg, #f1b23f 0%, #f2d675 100%);
-            color: #090803;
-            padding: 3rem 2rem;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(241, 178, 63, 0.3);
+        /* ── HEADER ── */
+        .site-header {
+            background-color: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 700;
+        .logo {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-mid);
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .photo-count {
+            font-size: 0.7rem;
+            font-weight: 500;
             letter-spacing: 2px;
-            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            color: var(--color-light);
         }
 
-        .subtitle {
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
-            font-weight: 300;
-            opacity: 0.95;
+        /* ── HERO ── */
+        .hero {
+            background-color: var(--color-white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--color-dark);
+            max-width: 820px;
+            margin: 0 auto 1rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-accent);
+        }
+
+        .hero-divider {
+            width: 48px;
+            height: 2px;
+            background: var(--color-accent);
+            margin: 2rem auto;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            font-weight: 400;
             letter-spacing: 1px;
+            color: var(--color-light);
+            max-width: 480px;
+            margin: 0 auto;
         }
 
-        .container {
-            max-width: 1400px;
+        /* ── GALLERY ── */
+        .gallery-wrapper {
+            max-width: 1500px;
             margin: 0 auto;
-            padding: 3rem 1.5rem;
+            padding: 4rem 1.5rem 6rem;
         }
 
         .gallery {
-            column-count: 1;
-            column-gap: 1.5rem;
+            columns: 1;
+            column-gap: 12px;
         }
 
-        @media (min-width: 640px) {
-            .gallery {
-                column-count: 2;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .gallery {
-                column-count: 3;
-            }
-        }
-
-        @media (min-width: 1400px) {
-            .gallery {
-                column-count: 4;
-            }
-        }
+        @media (min-width: 560px) { .gallery { columns: 2; } }
+        @media (min-width: 900px) { .gallery { columns: 3; } }
+        @media (min-width: 1280px) { .gallery { columns: 4; } }
 
         .gallery-item {
             break-inside: avoid;
-            margin-bottom: 1.5rem;
+            margin-bottom: 12px;
             position: relative;
             cursor: pointer;
+            overflow: hidden;
+            background: var(--color-border);
             opacity: 0;
-            animation: fadeIn 0.6s ease-out forwards;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-4px);
+            animation: reveal 0.5s ease-out forwards;
         }
 
         .gallery-item img {
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: box-shadow 0.3s ease;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: brightness(1);
         }
 
         .gallery-item:hover img {
-            box-shadow: 0 8px 24px rgba(241, 178, 63, 0.4);
+            transform: scale(1.03);
+            filter: brightness(0.88);
         }
 
-        .download-btn {
+        .gallery-overlay {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(241, 178, 63, 0.95);
-            color: #090803;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 1rem;
             opacity: 0;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+            transition: opacity 0.3s ease;
+            background: linear-gradient(to top, rgba(26,24,20,0.45) 0%, transparent 60%);
         }
 
-        .gallery-item:hover .download-btn {
+        .gallery-item:hover .gallery-overlay {
             opacity: 1;
         }
 
+        .download-btn {
+            background: var(--color-white);
+            color: var(--color-dark);
+            border: none;
+            padding: 7px 14px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
         .download-btn:hover {
-            background: #f2d675;
-            transform: scale(1.05);
+            background: var(--color-accent);
+            color: var(--color-white);
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* ── ANIMATIONS ── */
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
+        /* ── LIGHTBOX ── */
         .lightbox {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
+            inset: 0;
+            background: rgba(17, 15, 12, 0.97);
             z-index: 1000;
             align-items: center;
             justify-content: center;
@@ -157,186 +217,231 @@
 
         .lightbox-content {
             position: relative;
-            max-width: 90%;
-            max-height: 90%;
+            max-width: 92vw;
+            max-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .lightbox-content img {
             max-width: 100%;
-            max-height: 90vh;
-            border-radius: 4px;
+            max-height: 88vh;
+            object-fit: contain;
+            display: block;
         }
 
         .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #ffffff;
-            font-size: 40px;
+            position: fixed;
+            top: 1.5rem;
+            right: 1.75rem;
+            color: rgba(255,255,255,0.6);
+            font-size: 2rem;
             font-weight: 300;
             cursor: pointer;
             z-index: 1001;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
+            line-height: 1;
         }
 
-        .lightbox-close:hover {
-            color: #f1b23f;
+        .lightbox-close:hover { color: var(--color-white); }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
         }
 
         .lightbox-nav {
-            position: absolute;
+            position: fixed;
             top: 50%;
             transform: translateY(-50%);
-            color: #ffffff;
-            font-size: 50px;
+            color: rgba(255,255,255,0.5);
+            font-size: 2.5rem;
             font-weight: 300;
             cursor: pointer;
-            padding: 20px;
+            padding: 1rem 1.25rem;
             user-select: none;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
+            z-index: 1001;
         }
 
-        .lightbox-nav:hover {
-            color: #f1b23f;
-        }
+        .lightbox-nav:hover { color: var(--color-white); }
+        .lightbox-prev { left: 0.5rem; }
+        .lightbox-next { right: 0.5rem; }
 
-        .lightbox-prev {
-            left: 20px;
-        }
-
-        .lightbox-next {
-            right: 20px;
-        }
-
-        footer {
-            background: #090803;
-            color: #ffffff;
+        /* ── FOOTER ── */
+        .site-footer {
+            background-color: var(--color-dark);
+            color: rgba(255,255,255,0.35);
             text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-            font-size: 0.9rem;
+            padding: 2.5rem 2rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .site-footer strong {
+            color: rgba(255,255,255,0.65);
+        }
+
+        /* ── LOAD MORE / SKELETON ── */
+        .gallery-placeholder {
+            break-inside: avoid;
+            margin-bottom: 12px;
+            background: var(--color-border);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.5; }
+        }
+
+        @media (max-width: 560px) {
+            .lightbox-nav { display: none; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Lançamento Altos de Santa Helena</h1>
-        <p class="subtitle">Galeria de Fotos do Evento</p>
+
+    <header class="site-header">
+        <div class="logo">Altos de <span>Santa Helena</span></div>
+        <div class="photo-count" id="photoCounter"></div>
     </header>
 
-    <div class="container">
+    <section class="hero">
+        <span class="hero-eyebrow">Galeria de Fotos</span>
+        <h1 class="hero-title">
+            Entrega <em>1ª Fase</em><br>e Parque Santa Helena
+        </h1>
+        <div class="hero-divider"></div>
+        <p class="hero-subtitle">Um momento especial registrado em cada imagem. Clique para ampliar ou baixe sua foto favorita.</p>
+    </section>
+
+    <main class="gallery-wrapper">
         <div class="gallery" id="gallery"></div>
-    </div>
+    </main>
 
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightboxClose">&times;</span>
-        <span class="lightbox-nav lightbox-prev" id="lightboxPrev">&#10094;</span>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de fotos">
+        <span class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</span>
+        <span class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">&#10094;</span>
         <div class="lightbox-content">
-            <img id="lightboxImg" src="" alt="">
+            <img id="lightboxImg" src="" alt="Foto ampliada">
         </div>
-        <span class="lightbox-nav lightbox-next" id="lightboxNext">&#10095;</span>
+        <span class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">&#10095;</span>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
     </div>
 
-    <footer>
-        <p>Altos de Santa Helena &copy; 2024</p>
+    <footer class="site-footer">
+        <strong>Altos de Santa Helena</strong> &nbsp;·&nbsp; Entrega 1ª Fase e Parque Santa Helena &nbsp;·&nbsp; Todos os direitos reservados
     </footer>
 
     <script>
         const photos = ["DSC07106.jpg","DSC07109.jpg","DSC07113.jpg","DSC07114.jpg","DSC07118.jpg","DSC07119.jpg","DSC07123.jpg","DSC07128.jpg","DSC07129.jpg","DSC07131.jpg","DSC07132.jpg","DSC07135.jpg","DSC07138.jpg","DSC07144.jpg","DSC07154.jpg","DSC07155.jpg","DSC07165.jpg","DSC07168.jpg","DSC07170.jpg","DSC07171.jpg","DSC07173.jpg","DSC07175.jpg","DSC07177.jpg","DSC07178.jpg","DSC07179.jpg","DSC07181.jpg","DSC07187.jpg","DSC07192.jpg","DSC07194.jpg","DSC07205.jpg","DSC07206.jpg","DSC07209.jpg","DSC07211.jpg","DSC07212.jpg","DSC07220.jpg","DSC07222.jpg","DSC07226.jpg","DSC07230.jpg","DSC07239.jpg","DSC07243.jpg","DSC07244.jpg","DSC07247.jpg","DSC07250.jpg","DSC07252.jpg","DSC07253.jpg","DSC07254.jpg","DSC07258.jpg","DSC07261.jpg","DSC07262.jpg","DSC07264.jpg","DSC07326.jpg","DSC07329.jpg","DSC07330.jpg","DSC07333.jpg","DSC07337.jpg","DSC07338.jpg","DSC07347.jpg","DSC07348.jpg","DSC07354.jpg","DSC07357.jpg","DSC07358.jpg","DSC07363.jpg","DSC07370.jpg","DSC07374.jpg","DSC07376.jpg","DSC07377.jpg","DSC07382.jpg","DSC07384.jpg","DSC07385.jpg","DSC07390.jpg","DSC07391.jpg","DSC07395.jpg","DSC07396.jpg","DSC07397.jpg","DSC07398.jpg","DSC07401.jpg","DSC07404.jpg","DSC07405.jpg","DSC07408.jpg","DSC07409.jpg","DSC07413.jpg","DSC07418.jpg","DSC07419.jpg","DSC07421.jpg","DSC07428.jpg","DSC07430.jpg","DSC07431.jpg","DSC07433.jpg","DSC07435.jpg","DSC07438.jpg","DSC07439.jpg","DSC07444.jpg","DSC07446.jpg","DSC07447.jpg","DSC07453.jpg","DSC07457.jpg","DSC07459.jpg","DSC07462.jpg","DSC07463.jpg","DSC07464.jpg","DSC07466.jpg","DSC07468.jpg","DSC07472.jpg","DSC07475.jpg","DSC07477.jpg","DSC07482.jpg","DSC07489.jpg","DSC07490.jpg","DSC07493.jpg","DSC07494.jpg","DSC07495.jpg","DSC07497.jpg","DSC07498.jpg","DSC07501.jpg","DSC07504.jpg","DSC07506.jpg","DSC07508.jpg","DSC07518.jpg","DSC07521.jpg","DSC07528.jpg","DSC07530.jpg","DSC07533.jpg","DSC07535.jpg","DSC07538.jpg","DSC07542.jpg","DSC07544.jpg","DSC07545.jpg","DSC07548.jpg","DSC07551.jpg","DSC07552.jpg","DSC07555.jpg","DSC07559.jpg","DSC07561.jpg","DSC07562.jpg","DSC07567.jpg","DSC07568.jpg","DSC07569.jpg","DSC07570.jpg","DSC07573.jpg","DSC07576.jpg","DSC07579.jpg","DSC07588.jpg","DSC07591.jpg","DSC07594.jpg","DSC07599.jpg","DSC07601.jpg","DSC07604.jpg","DSC07607.jpg","DSC07608.jpg","DSC07613.jpg","DSC07614.jpg","DSC07615.jpg","DSC07616.jpg","DSC07619.jpg","DSC07621.jpg","DSC07623.jpg","DSC07624.jpg","DSC07627.jpg","DSC07632.jpg","DSC07635.jpg","DSC07638.jpg","DSC07641.jpg","DSC07643.jpg","DSC07644.jpg","DSC07647.jpg","DSC07648.jpg","DSC07652.jpg","DSC07654.jpg","DSC07664.jpg","DSC07673.jpg","DSC07681.jpg","DSC07682.jpg","DSC07684.jpg","DSC07685.jpg","DSC07688.jpg","DSC07695.jpg","DSC07703.jpg","DSC07704.jpg","DSC07707.jpg","DSC07709.jpg","DSC07713.jpg","DSC07716.jpg","DSC07723.jpg","DSC07724.jpg","DSC07727.jpg","DSC07731.jpg"];
 
-        const gallery = document.getElementById('gallery');
-        const lightbox = document.getElementById('lightbox');
+        document.getElementById('photoCounter').textContent = `${photos.length} fotos`;
+
+        const gallery     = document.getElementById('gallery');
+        const lightbox    = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const lightboxPrev = document.getElementById('lightboxPrev');
-        const lightboxNext = document.getElementById('lightboxNext');
+        const counter     = document.getElementById('lightboxCounter');
 
         let currentIndex = 0;
-        let loadedCount = 0;
 
-        const observerOptions = {
-            root: null,
-            rootMargin: '50px',
-            threshold: 0.01
-        };
-
-        const imageObserver = new IntersectionObserver((entries, observer) => {
+        const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.src = img.dataset.src;
-                    img.onload = () => {
-                        img.parentElement.style.animationDelay = `${loadedCount * 0.05}s`;
-                        loadedCount++;
-                    };
-                    observer.unobserve(img);
-                }
+                if (!entry.isIntersecting) return;
+                const img = entry.target;
+                img.src = img.dataset.src;
+                obs.unobserve(img);
             });
-        }, observerOptions);
+        }, { rootMargin: '200px', threshold: 0.01 });
 
-        photos.forEach((photo, index) => {
+        photos.forEach((photo, i) => {
             const item = document.createElement('div');
             item.className = 'gallery-item';
-            
+            item.style.animationDelay = `${Math.min(i * 0.03, 1.5)}s`;
+
             const img = document.createElement('img');
             img.dataset.src = `gallery-images/${photo}`;
-            img.alt = `Foto ${index + 1}`;
+            img.alt = `Foto ${i + 1} — Entrega 1ª Fase e Parque Santa Helena`;
             img.loading = 'lazy';
-            
-            const downloadBtn = document.createElement('a');
-            downloadBtn.className = 'download-btn';
-            downloadBtn.textContent = 'Download';
-            downloadBtn.href = `gallery-images/${photo}`;
-            downloadBtn.download = photo;
-            downloadBtn.onclick = (e) => e.stopPropagation();
-            
+            img.decoding = 'async';
+
+            const overlay = document.createElement('div');
+            overlay.className = 'gallery-overlay';
+
+            const btn = document.createElement('a');
+            btn.className = 'download-btn';
+            btn.textContent = 'Baixar';
+            btn.href = `gallery-images/${photo}`;
+            btn.download = photo;
+            btn.setAttribute('aria-label', `Baixar foto ${i + 1}`);
+            btn.addEventListener('click', e => e.stopPropagation());
+
+            overlay.appendChild(btn);
             item.appendChild(img);
-            item.appendChild(downloadBtn);
+            item.appendChild(overlay);
             gallery.appendChild(item);
-            
-            imageObserver.observe(img);
-            
-            item.addEventListener('click', () => {
-                currentIndex = index;
-                showLightbox();
-            });
+            observer.observe(img);
+
+            item.addEventListener('click', () => { currentIndex = i; openLightbox(); });
         });
 
-        function showLightbox() {
+        function updateCounter() {
+            counter.textContent = `${currentIndex + 1} / ${photos.length}`;
+        }
+
+        function openLightbox() {
             lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            lightboxImg.alt = `Foto ${currentIndex + 1}`;
+            updateCounter();
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
         function closeLightbox() {
             lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
         }
 
-        function prevImage() {
+        function prev() {
             currentIndex = (currentIndex - 1 + photos.length) % photos.length;
             lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            updateCounter();
         }
 
-        function nextImage() {
+        function next() {
             currentIndex = (currentIndex + 1) % photos.length;
             lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            updateCounter();
         }
 
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', prevImage);
-        lightboxNext.addEventListener('click', nextImage);
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', prev);
+        document.getElementById('lightboxNext').addEventListener('click', next);
 
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+        document.addEventListener('keydown', e => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape')      closeLightbox();
+            if (e.key === 'ArrowLeft')   prev();
+            if (e.key === 'ArrowRight')  next();
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') prevImage();
-            if (e.key === 'ArrowRight') nextImage();
+        let touchStartX = 0;
+        lightbox.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        lightbox.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
         });
     </script>
 </body>
