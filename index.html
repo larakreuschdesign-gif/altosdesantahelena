@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria - Lançamento Altos de Santa Helena</title>
+    <title>Entrega 1ª Fase e Parque Santa Helena - Galeria de Fotos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,8 @@
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             transition: box-shadow 0.3s ease;
+            background: #f5f5f5;
+            min-height: 200px;
         }
 
         .gallery-item:hover img {
@@ -220,11 +222,14 @@
 </head>
 <body>
     <header>
-        <h1>Lançamento Altos de Santa Helena</h1>
-        <p class="subtitle">Galeria de Fotos do Evento</p>
+        <h1>Entrega 1ª Fase e Parque Santa Helena</h1>
+        <p class="subtitle">Galeria de Fotos</p>
     </header>
 
     <div class="container">
+        <div id="loadingMessage" style="text-align: center; padding: 2rem; color: #f1b23f; font-size: 1.1rem; font-weight: 500;">
+            ⏳ Carregando galeria... <span id="photoCount">30</span> fotos prontas
+        </div>
         <div class="gallery" id="gallery"></div>
     </div>
 
@@ -244,6 +249,17 @@
     <script>
         const photos = ["DSC07106.jpg","DSC07109.jpg","DSC07113.jpg","DSC07114.jpg","DSC07118.jpg","DSC07119.jpg","DSC07123.jpg","DSC07128.jpg","DSC07129.jpg","DSC07131.jpg","DSC07132.jpg","DSC07135.jpg","DSC07138.jpg","DSC07144.jpg","DSC07154.jpg","DSC07155.jpg","DSC07165.jpg","DSC07168.jpg","DSC07170.jpg","DSC07171.jpg","DSC07173.jpg","DSC07175.jpg","DSC07177.jpg","DSC07178.jpg","DSC07179.jpg","DSC07181.jpg","DSC07187.jpg","DSC07192.jpg","DSC07194.jpg","DSC07205.jpg","DSC07206.jpg","DSC07209.jpg","DSC07211.jpg","DSC07212.jpg","DSC07220.jpg","DSC07222.jpg","DSC07226.jpg","DSC07230.jpg","DSC07239.jpg","DSC07243.jpg","DSC07244.jpg","DSC07247.jpg","DSC07250.jpg","DSC07252.jpg","DSC07253.jpg","DSC07254.jpg","DSC07258.jpg","DSC07261.jpg","DSC07262.jpg","DSC07264.jpg","DSC07326.jpg","DSC07329.jpg","DSC07330.jpg","DSC07333.jpg","DSC07337.jpg","DSC07338.jpg","DSC07347.jpg","DSC07348.jpg","DSC07354.jpg","DSC07357.jpg","DSC07358.jpg","DSC07363.jpg","DSC07370.jpg","DSC07374.jpg","DSC07376.jpg","DSC07377.jpg","DSC07382.jpg","DSC07384.jpg","DSC07385.jpg","DSC07390.jpg","DSC07391.jpg","DSC07395.jpg","DSC07396.jpg","DSC07397.jpg","DSC07398.jpg","DSC07401.jpg","DSC07404.jpg","DSC07405.jpg","DSC07408.jpg","DSC07409.jpg","DSC07413.jpg","DSC07418.jpg","DSC07419.jpg","DSC07421.jpg","DSC07428.jpg","DSC07430.jpg","DSC07431.jpg","DSC07433.jpg","DSC07435.jpg","DSC07438.jpg","DSC07439.jpg","DSC07444.jpg","DSC07446.jpg","DSC07447.jpg","DSC07453.jpg","DSC07457.jpg","DSC07459.jpg","DSC07462.jpg","DSC07463.jpg","DSC07464.jpg","DSC07466.jpg","DSC07468.jpg","DSC07472.jpg","DSC07475.jpg","DSC07477.jpg","DSC07482.jpg","DSC07489.jpg","DSC07490.jpg","DSC07493.jpg","DSC07494.jpg","DSC07495.jpg","DSC07497.jpg","DSC07498.jpg","DSC07501.jpg","DSC07504.jpg","DSC07506.jpg","DSC07508.jpg","DSC07518.jpg","DSC07521.jpg","DSC07528.jpg","DSC07530.jpg","DSC07533.jpg","DSC07535.jpg","DSC07538.jpg","DSC07542.jpg","DSC07544.jpg","DSC07545.jpg","DSC07548.jpg","DSC07551.jpg","DSC07552.jpg","DSC07555.jpg","DSC07559.jpg","DSC07561.jpg","DSC07562.jpg","DSC07567.jpg","DSC07568.jpg","DSC07569.jpg","DSC07570.jpg","DSC07573.jpg","DSC07576.jpg","DSC07579.jpg","DSC07588.jpg","DSC07591.jpg","DSC07594.jpg","DSC07599.jpg","DSC07601.jpg","DSC07604.jpg","DSC07607.jpg","DSC07608.jpg","DSC07613.jpg","DSC07614.jpg","DSC07615.jpg","DSC07616.jpg","DSC07619.jpg","DSC07621.jpg","DSC07623.jpg","DSC07624.jpg","DSC07627.jpg","DSC07632.jpg","DSC07635.jpg","DSC07638.jpg","DSC07641.jpg","DSC07643.jpg","DSC07644.jpg","DSC07647.jpg","DSC07648.jpg","DSC07652.jpg","DSC07654.jpg","DSC07664.jpg","DSC07673.jpg","DSC07681.jpg","DSC07682.jpg","DSC07684.jpg","DSC07685.jpg","DSC07688.jpg","DSC07695.jpg","DSC07703.jpg","DSC07704.jpg","DSC07707.jpg","DSC07709.jpg","DSC07713.jpg","DSC07716.jpg","DSC07723.jpg","DSC07724.jpg","DSC07727.jpg","DSC07731.jpg"];
 
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        const shuffledPhotos = shuffleArray(photos);
+
         const gallery = document.getElementById('gallery');
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightboxImg');
@@ -256,54 +272,108 @@
 
         const observerOptions = {
             root: null,
-            rootMargin: '50px',
+            rootMargin: '200px',
             threshold: 0.01
         };
+
+        let loadedPhotos = 0;
+        const initialLoadCount = 30;
 
         const imageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const img = entry.target;
-                    img.src = img.dataset.src;
-                    img.onload = () => {
-                        img.parentElement.style.animationDelay = `${loadedCount * 0.05}s`;
-                        loadedCount++;
+                    const tempImg = new Image();
+
+                    tempImg.onload = () => {
+                        img.src = tempImg.src;
+                        img.parentElement.style.animationDelay = `${loadedPhotos * 0.03}s`;
+                        loadedPhotos++;
                     };
+
+                    tempImg.src = img.dataset.src;
                     observer.unobserve(img);
                 }
             });
         }, observerOptions);
 
-        photos.forEach((photo, index) => {
+        shuffledPhotos.slice(0, initialLoadCount).forEach((photo, index) => {
             const item = document.createElement('div');
             item.className = 'gallery-item';
-            
+
             const img = document.createElement('img');
             img.dataset.src = `gallery-images/${photo}`;
             img.alt = `Foto ${index + 1}`;
             img.loading = 'lazy';
-            
+            img.style.backgroundColor = '#f5f5f5';
+
             const downloadBtn = document.createElement('a');
             downloadBtn.className = 'download-btn';
             downloadBtn.textContent = 'Download';
             downloadBtn.href = `gallery-images/${photo}`;
             downloadBtn.download = photo;
             downloadBtn.onclick = (e) => e.stopPropagation();
-            
+
             item.appendChild(img);
             item.appendChild(downloadBtn);
             gallery.appendChild(item);
-            
+
             imageObserver.observe(img);
-            
+
             item.addEventListener('click', () => {
                 currentIndex = index;
                 showLightbox();
             });
         });
 
+        setTimeout(() => {
+            const loadingMsg = document.getElementById('loadingMessage');
+            if (loadingMsg) loadingMsg.remove();
+        }, 1000);
+
+        let remainingLoaded = false;
+        window.addEventListener('scroll', () => {
+            if (remainingLoaded) return;
+
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+            if (scrollPercent > 30) {
+                remainingLoaded = true;
+
+                shuffledPhotos.slice(initialLoadCount).forEach((photo, i) => {
+                    const index = initialLoadCount + i;
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+
+                    const img = document.createElement('img');
+                    img.dataset.src = `gallery-images/${photo}`;
+                    img.alt = `Foto ${index + 1}`;
+                    img.loading = 'lazy';
+                    img.style.backgroundColor = '#f5f5f5';
+
+                    const downloadBtn = document.createElement('a');
+                    downloadBtn.className = 'download-btn';
+                    downloadBtn.textContent = 'Download';
+                    downloadBtn.href = `gallery-images/${photo}`;
+                    downloadBtn.download = photo;
+                    downloadBtn.onclick = (e) => e.stopPropagation();
+
+                    item.appendChild(img);
+                    item.appendChild(downloadBtn);
+                    gallery.appendChild(item);
+
+                    imageObserver.observe(img);
+
+                    item.addEventListener('click', () => {
+                        currentIndex = index;
+                        showLightbox();
+                    });
+                });
+            }
+        }, { passive: true });
+
         function showLightbox() {
-            lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            lightboxImg.src = `gallery-images/${shuffledPhotos[currentIndex]}`;
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -314,13 +384,13 @@
         }
 
         function prevImage() {
-            currentIndex = (currentIndex - 1 + photos.length) % photos.length;
-            lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            currentIndex = (currentIndex - 1 + shuffledPhotos.length) % shuffledPhotos.length;
+            lightboxImg.src = `gallery-images/${shuffledPhotos[currentIndex]}`;
         }
 
         function nextImage() {
-            currentIndex = (currentIndex + 1) % photos.length;
-            lightboxImg.src = `gallery-images/${photos[currentIndex]}`;
+            currentIndex = (currentIndex + 1) % shuffledPhotos.length;
+            lightboxImg.src = `gallery-images/${shuffledPhotos[currentIndex]}`;
         }
 
         lightboxClose.addEventListener('click', closeLightbox);
@@ -333,7 +403,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('active')) return;
-            
+
             if (e.key === 'Escape') closeLightbox();
             if (e.key === 'ArrowLeft') prevImage();
             if (e.key === 'ArrowRight') nextImage();
