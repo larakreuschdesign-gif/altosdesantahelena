@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -19,8 +21,6 @@ body {
   line-height: 1.6;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 /* Estilos personalizados */
 .font-display {
   font-family: 'Playfair Display', serif;
@@ -34,15 +34,15 @@ body {
 }
 
 /* Lightbox customizado */
-:global(.yet-another-react-lightbox__container) {
+.yet-another-react-lightbox__container {
   z-index: 100;
 }
 
-:global(.yet-another-react-lightbox__backdrop) {
+.yet-another-react-lightbox__backdrop {
   background-color: rgba(0, 0, 0, 0.95);
 }
 
-:global(.yet-another-react-lightbox__image) {
+.yet-another-react-lightbox__image {
   border-radius: 8px;
 }
 
