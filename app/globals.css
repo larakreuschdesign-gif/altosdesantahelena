@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f5f0;
+  color: #090803;
+  line-height: 1.6;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Estilos personalizados */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #2d5016 0%, #8b7355 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Lightbox customizado */
+:global(.yet-another-react-lightbox__container) {
+  z-index: 100;
+}
+
+:global(.yet-another-react-lightbox__backdrop) {
+  background-color: rgba(0, 0, 0, 0.95);
+}
+
+:global(.yet-another-react-lightbox__image) {
+  border-radius: 8px;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4a574;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b7355;
+}
